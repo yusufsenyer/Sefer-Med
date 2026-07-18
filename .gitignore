@@ -1,0 +1,6 @@
+node_modules/ 
+.next/ 
+.next_old_20260717_1/ 
+.npm-cache/ 
+*.log 
+*.err 
