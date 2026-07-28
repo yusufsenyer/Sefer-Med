@@ -1,0 +1,5 @@
+Title: A Study of Machine Learning Methods for Heart Failure Readmission Prediction
+
+Methods: We conducted a retrospective cohort study using electronic health records from 3 hospitals. The dataset included 5,247 patients with heart failure. We used Random Forest and Logistic Regression to predict 30-day readmission. The experimental setup involved 5-fold cross-validation with hyperparameter tuning.
+
+Results: Random Forest achieved an AUC of 0.87, while Logistic Regression achieved an AUC of 0.82.

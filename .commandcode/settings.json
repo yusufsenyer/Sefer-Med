@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(bundle:*)",
+      "Shell(curl -s -w \\nHTTP:%{http_code} -X POST http://localhost:3001/api/v1/analyses -F file=@spec/fixtures/files/sample_article.txt 2 >& 1)",
+      "Shell(python3 -c  import sys, json data = sys.stdin.read().split('\\nHTTP:') if len(data) == 2: body, code = data try: j = json.loads(body) print('Status:', code) print('hasDataset:', j.get('hasDataset')) print('datasetId:', j.get('datasetId')) print('analysisId:', j.get('analysisId')) except: print('Body:', body[:500])  2 >& 1)",
+      "Shell(curl -s http://localhost:3001/api/v1/datasets/60)",
+      "Shell(python3 -c  import sys, json d = json.load(sys.stdin) raw = d.get('raw_metadata', {}) vars_list = raw.get('variables', []) print('Variables found:', len(vars_list)) if vars_list: for v in vars_list[:10]: print(f' - {v[\"name\"]} ({v[\"type\"]}, {v[\"role\"]})') msg = raw.get('variable_extraction_message') if msg: print('Message:', msg)  2 >& 1)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}
